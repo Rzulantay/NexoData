@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
 
   const admin = createAdminClient();
 
-  // Verificar que el email no esté ya registrado
+  // Verificar email duplicado
   const { data: existing } = await admin
     .from('profiles')
     .select('id')
@@ -21,23 +21,40 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Este correo ya está registrado.' }, { status: 409 });
   }
 
-  // Crear usuario (email auto-confirmado, requiere aprobación de admin)
-  const { data, error } = await admin.auth.admin.createUser({
+  // Crear usuario en Supabase Auth (email auto-confirmado)
+  const { data, error: createError } = await admin.auth.admin.createUser({
     email,
     password,
     email_confirm: true,
     user_metadata: { full_name: fullName },
   });
 
-  if (error || !data.user) {
-    return NextResponse.json({ error: error?.message ?? 'Error al crear usuario.' }, { status: 500 });
+  if (createError || !data.user) {
+    return NextResponse.json(
+      { error: createError?.message ?? 'Error al crear usuario.' },
+      { status: 500 }
+    );
   }
 
-  // Marcar como inactivo hasta que el admin apruebe
-  await admin
+  const userId = data.user.id;
+  const now = new Date().toISOString();
+
+  // Upsert del perfil: funciona tanto si el trigger ya corrió como si no
+  const { error: profileError } = await admin
     .from('profiles')
-    .update({ is_active: false, full_name: fullName })
-    .eq('id', data.user.id);
+    .upsert(
+      { id: userId, email, full_name: fullName, is_active: false, role: 'analyst', created_at: now, updated_at: now },
+      { onConflict: 'id' }
+    );
+
+  if (profileError) {
+    // Rollback: eliminar el usuario auth creado
+    await admin.auth.admin.deleteUser(userId);
+    return NextResponse.json(
+      { error: 'Error al crear perfil. Intenta nuevamente.' },
+      { status: 500 }
+    );
+  }
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }
