@@ -3,10 +3,10 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: 'NexoData',
-    template: '%s | NexoData',
+    default: 'NEXOSDATA',
+    template: '%s | NEXOSDATA',
   },
-  description: 'Plataforma de inteligencia de datos de personas',
+  description: 'Plataforma de inteligencia de datos de personas | NEXOSDATA',
 };
 
 export default function RootLayout({

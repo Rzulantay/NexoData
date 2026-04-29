@@ -1,5 +1,5 @@
 // =============================================================
-// NexoData - Type Definitions
+// NEXOSDATA - Type Definitions
 // =============================================================
 
 export type UserRole = 'admin' | 'analyst';

@@ -19,7 +19,7 @@ export default function DownloadReportButton({ personId, personName }: Props) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `nexodata-${personName.replace(/\s+/g, '-')}.json`;
+      a.download = `nexosdata-${personName.replace(/\s+/g, '-')}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

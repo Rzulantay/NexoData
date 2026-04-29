@@ -10,7 +10,7 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <span className="text-white font-bold text-3xl tracking-tight">
-            Nexo<span className="text-brand-400">Data</span>
+            NEXOS<span className="text-brand-400">DATA</span>
           </span>
           <p className="text-slate-400 text-sm mt-2">Plataforma de inteligencia de datos</p>
         </div>

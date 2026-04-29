@@ -1,5 +1,5 @@
 -- =============================================================
--- NexoData - Schema v1
+-- NEXOSDATA - Schema v1
 -- Modelo de datos para plataforma de inteligencia de datos
 -- =============================================================
 

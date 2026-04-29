@@ -12,14 +12,14 @@ interface NavItem {
   adminOnly?: boolean;
 }
 
-const SearchIcon = () => (
-  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-  </svg>
-);
 const HomeIcon = () => (
   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+  </svg>
+);
+const SearchIcon = () => (
+  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
   </svg>
 );
 const DatabaseIcon = () => (
@@ -53,21 +53,20 @@ interface SidebarProps {
 export default function Sidebar({ profile }: SidebarProps) {
   const pathname = usePathname();
   const isAdmin = profile?.role === 'admin';
-
   const visibleItems = NAV_ITEMS.filter((item) => !item.adminOnly || isAdmin);
 
   return (
-    <aside className="w-64 min-h-screen bg-slate-900 flex flex-col">
+    <aside className="w-60 min-h-screen bg-slate-900 flex flex-col flex-shrink-0">
       {/* Logo */}
-      <div className="px-6 py-5 border-b border-slate-800">
+      <div className="px-5 py-5 border-b border-slate-800">
         <span className="text-white font-bold text-xl tracking-tight">
-          Nexo<span className="text-brand-400">Data</span>
+          NEXOS<span className="text-brand-400">DATA</span>
         </span>
         <p className="text-slate-500 text-xs mt-0.5">Inteligencia de datos</p>
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 px-3 py-4 space-y-1">
+      <nav className="flex-1 px-3 py-4 space-y-0.5">
         {visibleItems.map((item) => {
           const isActive =
             item.href === '/dashboard'
@@ -91,33 +90,6 @@ export default function Sidebar({ profile }: SidebarProps) {
           );
         })}
       </nav>
-
-      {/* User info */}
-      {profile && (
-        <div className="px-4 py-4 border-t border-slate-800">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-brand-600 flex items-center justify-center flex-shrink-0">
-              <span className="text-white text-xs font-bold">
-                {(profile.full_name || profile.email).charAt(0).toUpperCase()}
-              </span>
-            </div>
-            <div className="min-w-0">
-              <p className="text-white text-sm font-medium truncate">
-                {profile.full_name || profile.email}
-              </p>
-              <p className="text-slate-500 text-xs capitalize">{profile.role}</p>
-            </div>
-          </div>
-          <form action="/auth/signout" method="POST">
-            <button
-              type="submit"
-              className="mt-3 w-full text-left text-xs text-slate-500 hover:text-slate-300 transition-colors"
-            >
-              Cerrar sesión
-            </button>
-          </form>
-        </div>
-      )}
     </aside>
   );
 }

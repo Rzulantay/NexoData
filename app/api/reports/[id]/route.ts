@@ -20,7 +20,7 @@ export async function GET(
     meta: {
       generated_at: new Date().toISOString(),
       generated_by: user.email,
-      platform: 'NexoData',
+      platform: 'NEXOSDATA',
     },
     person: {
       rut: profile.rut_display,
@@ -66,7 +66,7 @@ export async function GET(
   return new NextResponse(JSON.stringify(report, null, 2), {
     headers: {
       'Content-Type': 'application/json',
-      'Content-Disposition': `attachment; filename="nexodata-${id}.json"`,
+      'Content-Disposition': `attachment; filename="nexosdata-${id}.json"`,
     },
   });
 }
