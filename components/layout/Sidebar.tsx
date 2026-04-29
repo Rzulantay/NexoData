@@ -90,6 +90,13 @@ export default function Sidebar({ profile }: SidebarProps) {
           );
         })}
       </nav>
+
+      {/* Version */}
+      <div className="px-5 py-4 border-t border-slate-800">
+        <p className="text-slate-600 text-xs">
+          v{process.env.NEXT_PUBLIC_APP_VERSION}
+        </p>
+      </div>
     </aside>
   );
 }
